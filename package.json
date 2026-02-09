@@ -1,0 +1,18 @@
+{
+  "name": "generador-de-tablas",
+  "version": "1.0.0",
+  "description": "**Convierte capturas de pantalla de tablas de stock en archivos CSV automáticamente.**",
+  "main": "process-stock-images.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Scanner - Generador de CSV desde Imágenes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📦 Stock Scanner</h1>
+      <p class="subtitle">Convierte capturas de tablas en archivos CSV</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Step 1: Upload Zone -->
+      <section class="section upload-section" id="uploadSection">
+        <h2>1. Subir Imágenes</h2>
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-content">
+            <span class="dropzone-icon">📷</span>
+            <p class="dropzone-text">Arrastra las imágenes aquí</p>
+            <p class="dropzone-subtext">o haz clic para seleccionar</p>
+            <input type="file" id="fileInput" multiple accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="file-list" id="fileList"></div>
+      </section>
+
+      <!-- Step 2: Processing -->
+      <section class="section processing-section" id="processingSection" hidden>
+        <h2>2. Procesando Imágenes</h2>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text" id="progressText">Preparando...</p>
+        </div>
+        <div class="processing-log" id="processingLog"></div>
+      </section>
+
+      <!-- Step 3: Preview & Edit -->
+      <section class="section preview-section" id="previewSection" hidden>
+        <h2>3. Revisar y Editar Datos</h2>
+        <div class="table-actions">
+          <button class="btn btn-secondary" id="btnAddRow">➕ Agregar Fila</button>
+          <button class="btn btn-secondary" id="btnClearAll">🗑️ Limpiar Todo</button>
+          <span class="row-count" id="rowCount">0 productos</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="dataTable">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Importe</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Step 4: Export -->
+      <section class="section export-section" id="exportSection" hidden>
+        <h2>4. Exportar CSV</h2>
+        <div class="export-options">
+          <div class="export-preview">
+            <h3>Vista previa del archivo:</h3>
+            <pre id="csvPreview"></pre>
+          </div>
+          <div class="export-actions">
+            <button class="btn btn-primary btn-large" id="btnDownload">
+              📥 Descargar CSV
+            </button>
+            <button class="btn btn-secondary" id="btnNewSession">
+              🔄 Nueva Sesión
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Stock Scanner v1.0 | Uso interno</p>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-spinner"></div>
+    <p class="loading-text" id="loadingText">Cargando motor OCR...</p>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/table-parser.js"></script>
+  <script src="js/ocr-processor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
